@@ -31,7 +31,7 @@ public class Barang {
     @Column(name = "id_pemasok", length = 4)
     private String idPemasok;
 
-    protected Barang() {
+    public Barang() {
         // for JPA
     }
 

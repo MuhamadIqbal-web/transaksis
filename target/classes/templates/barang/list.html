@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Daftar Barang</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+        }
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Daftar Barang</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Stok</th>
+            <th>Harga</th>
+            <th>Laba (%)</th>
+            <th>Diskon</th>
+            <th>Jenis</th>
+            <th>Pemasok</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="b : ${barangs}">
+            <td th:text="${b.idBarang}"></td>
+            <td th:text="${b.nama}"></td>
+            <td th:text="${b.stok}"></td>
+            <td th:text="${b.harga}"></td>
+            <td th:text="${b.persenLaba}"></td>
+            <td th:text="${b.diskon}"></td>
+            <td th:text="${b.idJenisBarang}"></td>
+            <td th:text="${b.idPemasok}"></td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

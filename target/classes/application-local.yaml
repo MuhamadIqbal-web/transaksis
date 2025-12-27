@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/penjualan?useSSL=false&serverTimezone=Asia/Jakarta
+    username: root
+
+springdoc:
+  packages-to-scan: ui.ft.ccit.faculty.transaksi
+  paths-to-match: /api/**

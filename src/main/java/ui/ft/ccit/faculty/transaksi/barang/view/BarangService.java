@@ -2,8 +2,15 @@ package ui.ft.ccit.faculty.transaksi.barang.view;
 
 import ui.ft.ccit.faculty.transaksi.DataAlreadyExistsException;
 import ui.ft.ccit.faculty.transaksi.DataNotFoundException;
+
 import ui.ft.ccit.faculty.transaksi.barang.model.Barang;
 import ui.ft.ccit.faculty.transaksi.barang.model.BarangRepository;
+
+import ui.ft.ccit.faculty.transaksi.jenisbarang.model.JenisBarang;
+import ui.ft.ccit.faculty.transaksi.jenisbarang.model.JenisBarangRepository;
+
+import ui.ft.ccit.faculty.transaksi.pemasok.model.Pemasok;
+import ui.ft.ccit.faculty.transaksi.pemasok.model.PemasokRepository;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -16,10 +23,20 @@ import java.util.List;
 public class BarangService {
 
     private final BarangRepository barangRepository;
+    private final JenisBarangRepository jenisBarangRepository;
+    private final PemasokRepository pemasokRepository;
 
-    public BarangService(BarangRepository barangRepository) {
+    public BarangService(
+            BarangRepository barangRepository,
+            JenisBarangRepository jenisBarangRepository,
+            PemasokRepository pemasokRepository
+    ) {
         this.barangRepository = barangRepository;
+        this.jenisBarangRepository = jenisBarangRepository;
+        this.pemasokRepository = pemasokRepository;
     }
+
+    // ================== READ ==================
 
     public List<Barang> getAll() {
         return barangRepository.findAll();
@@ -40,8 +57,10 @@ public class BarangService {
         return barangRepository.findByNamaContainingIgnoreCase(keyword);
     }
 
-    // CREATE
+    // ================== CREATE ==================
+
     public Barang save(Barang barang) {
+
         if (barang.getIdBarang() == null || barang.getIdBarang().isBlank()) {
             throw new IllegalArgumentException("idBarang wajib diisi");
         }
@@ -53,8 +72,16 @@ public class BarangService {
         return barangRepository.save(barang);
     }
 
-    @Transactional
     public List<Barang> saveBulk(List<Barang> barangList) {
+
+        if (barangList == null || barangList.isEmpty()) {
+            throw new IllegalArgumentException("Data barang tidak boleh kosong");
+        }
+
+        if (barangList.size() > 100) {
+            throw new IllegalArgumentException("Maksimal 100 data per bulk insert");
+        }
+
         for (Barang barang : barangList) {
             if (barang.getIdBarang() == null || barang.getIdBarang().isBlank()) {
                 throw new IllegalArgumentException("idBarang wajib diisi untuk setiap barang");
@@ -64,12 +91,15 @@ public class BarangService {
                 throw new DataAlreadyExistsException("Barang", barang.getIdBarang());
             }
         }
+
         return barangRepository.saveAll(barangList);
     }
 
-    // UPDATE
+    // ================== UPDATE ==================
+
     public Barang update(String id, Barang updated) {
-        Barang existing = getById(id); // akan lempar DataNotFoundException
+
+        Barang existing = getById(id);
 
         existing.setNama(updated.getNama());
         existing.setStok(updated.getStok());
@@ -82,20 +112,27 @@ public class BarangService {
         return barangRepository.save(existing);
     }
 
-    // DELETE
-    @Transactional
+    // ================== DELETE ==================
+
+    public void delete(String id) {
+
+        if (!barangRepository.existsById(id)) {
+            throw new DataNotFoundException("Barang", id);
+        }
+
+        barangRepository.deleteById(id);
+    }
+
     public void deleteBulk(List<String> ids) {
 
         if (ids == null || ids.isEmpty()) {
             throw new IllegalArgumentException("List ID tidak boleh kosong");
         }
 
-        // hard limit untuk keamanan
         if (ids.size() > 100) {
             throw new IllegalArgumentException("Maksimal 100 data per bulk delete");
         }
 
-        // validasi: pastikan semua ID ada
         long existingCount = barangRepository.countByIdBarangIn(ids);
         if (existingCount != ids.size()) {
             throw new IllegalStateException("Sebagian ID tidak ditemukan, operasi dibatalkan");
@@ -104,10 +141,13 @@ public class BarangService {
         barangRepository.deleteAllById(ids);
     }
 
-    public void delete(String id) {
-        if (!barangRepository.existsById(id)) {
-            throw new DataNotFoundException("Barang", id);
-        }
-        barangRepository.deleteById(id);
+    // ================== SUPPORT UI (DROPDOWN FK) ==================
+
+    public List<JenisBarang> getAllJenisBarang() {
+        return jenisBarangRepository.findAll();
+    }
+
+    public List<Pemasok> getAllPemasok() {
+        return pemasokRepository.findAll();
     }
 }

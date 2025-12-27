@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Daftar Karyawan</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+        }
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Daftar Karyawan</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Jenis Kelamin</th>
+            <th>Alamat</th>
+            <th>Telepon</th>
+            <th>Tanggal Lahir</th>
+            <th>Gaji</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="k : ${karyawans}">
+            <td th:text="${k.idKaryawan}"></td>
+            <td th:text="${k.nama}"></td>
+            <td th:text="${k.jenisKelamin}"></td>
+            <td th:text="${k.alamat}"></td>
+            <td th:text="${k.telepon}"></td>
+
+            <!-- INI YANG BENER -->
+            <td th:text="${k.tanggalLahir}"></td>
+
+            <td th:text="${k.gaji}"></td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

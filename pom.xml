@@ -43,10 +43,18 @@
 		</dependency>
 
 		<!-- Web MVC (Controller, RestController, dst) -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
-		</dependency>
+		<!-- Spring Boot Web MVC (AUTO CONFIG) -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+
+<!-- THYMELEAF (INI YANG HILANG TOTAL) -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+
 
 		<!-- HAL Explorer: UI untuk jelajah resource HAL -->
 		<dependency>
